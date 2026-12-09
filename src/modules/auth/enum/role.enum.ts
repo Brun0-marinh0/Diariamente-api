@@ -1,4 +1,5 @@
 export enum Role {
-  User = 'user',
   Admin = 'admin',
+  Psychologist = 'psychologist',
+  Patient = 'patient',
 }
