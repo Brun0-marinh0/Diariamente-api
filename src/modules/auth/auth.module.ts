@@ -8,6 +8,7 @@ import { AuthGuard } from './guards/auth.guard';
 import { jwtConstants } from './config/constants';
 
 import { UserModule } from '../user/user.module';
+import { RolesGuard } from './guards/roles.guard';
 
 @Module({
   imports: [
@@ -21,7 +22,11 @@ import { UserModule } from '../user/user.module';
     UserModule,
   ],
   controllers: [AuthController],
-  providers: [SignInUserCase, { provide: APP_GUARD, useClass: AuthGuard }],
+  providers: [
+    SignInUserCase,
+    { provide: APP_GUARD, useClass: AuthGuard },
+    { provide: APP_GUARD, useClass: RolesGuard },
+  ],
   exports: [],
 })
 export class AuthModule {}
