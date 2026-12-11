@@ -4,6 +4,9 @@ import { ReturnUserDto } from '../../dto/return-user.dto';
 import { CreateUserDto } from '../../dto/create-user.dto';
 import { IUsersRepository } from '../IUsers.repository';
 import { userEntity } from '../../entity/user.entity';
+import { Role } from 'src/modules/auth/enum/role.enum';
+
+const userPublicSelect = { id: true, name: true, email: true, role: true };
 
 @Injectable()
 export class UserPrismaRepository implements IUsersRepository {
@@ -17,6 +20,22 @@ export class UserPrismaRepository implements IUsersRepository {
         ...createUserDto,
         password: hashedPassword,
       },
+      select: userPublicSelect,
+    });
+  }
+
+  async findById(id: number): Promise<ReturnUserDto | null> {
+    return await this.prismaService.user.findUnique({
+      where: { id },
+      select: userPublicSelect,
+    });
+  }
+
+  async updateRole(id: number, role: Role): Promise<ReturnUserDto> {
+    return await this.prismaService.user.update({
+      where: { id },
+      data: { role },
+      select: userPublicSelect,
     });
   }
 
