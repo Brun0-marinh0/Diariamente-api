@@ -3,7 +3,7 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { PublicRoute } from './decorators/public-route.decorator';
 import { SignInUserCase } from './use-case/sign-in-user.user-case';
 import { SignInDto } from './dto/sign-in.dto';
-import { JWTTokenUserData } from './dto/jwt-token-user-data.tdo';
+import { JWTTokenUserData } from './dto/jwt-token-user-data.dto';
 
 @ApiTags('Autenticação')
 @Controller('auth')

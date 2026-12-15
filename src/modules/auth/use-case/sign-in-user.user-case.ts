@@ -2,7 +2,7 @@ import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService, type JwtSignOptions } from '@nestjs/jwt';
 import type { IUsersRepository } from 'src/modules/user/repository/IUsers.repository';
 import { SignInDto } from '../dto/sign-in.dto';
-import { JWTTokenUserData } from '../dto/jwt-token-user-data.tdo';
+import { JWTTokenUserData } from '../dto/jwt-token-user-data.dto';
 import { jwtConstants } from '../config/constants';
 import * as bcrypt from 'bcrypt';
 
