@@ -5,7 +5,6 @@ import {
   ParseIntPipe,
   Patch,
   Post,
-  Req,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { PublicRoute } from '../auth/decorators/public-route.decorator';
@@ -15,7 +14,7 @@ import { ReturnUserDto } from './dto/return-user.dto';
 import { Role } from '../auth/enum/role.enum';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { UpdateRoleDto } from './dto/update-role.dto';
-import express from 'express';
+import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { UpdateUserRoleUseCase } from './use-cases/update-user-role/update-user-role.use-case';
 
 @ApiTags('Usuários')
@@ -36,10 +35,8 @@ export class UserController {
   async updateRole(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateRoleDto: UpdateRoleDto,
-    @Req() req: express.Request,
+    @CurrentUser('id') adminId: number,
   ): Promise<ReturnUserDto> {
-    const adminId = (req as any).user.id; // Assuming user ID is attached to the request object
-
     return await this.updateUserRoleUseCase.execute(
       id,
       updateRoleDto.role,

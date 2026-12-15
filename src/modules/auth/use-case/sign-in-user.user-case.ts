@@ -4,6 +4,7 @@ import type { IUsersRepository } from 'src/modules/user/repository/IUsers.reposi
 import { SignInDto } from '../dto/sign-in.dto';
 import { JWTTokenUserData } from '../dto/jwt-token-user-data.dto';
 import { jwtConstants } from '../config/constants';
+import { JwtPayload } from '../interfaces/jwt-payload.interface';
 import * as bcrypt from 'bcrypt';
 
 @Injectable()
@@ -30,13 +31,16 @@ export class SignInUserCase {
       throw new UnauthorizedException('Credenciais inválidas.');
     }
 
-    const access_token = await this.jwtService.signAsync(
-      { id: user.id, email: user.email, role: user.role },
-      {
-        secret: jwtConstants.secret,
-        expiresIn: jwtConstants.expiresIn as JwtSignOptions['expiresIn'],
-      },
-    );
+    const payload: JwtPayload = {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+    };
+
+    const access_token = await this.jwtService.signAsync(payload, {
+      secret: jwtConstants.secret,
+      expiresIn: jwtConstants.expiresIn as JwtSignOptions['expiresIn'],
+    });
 
     return {
       access_token,

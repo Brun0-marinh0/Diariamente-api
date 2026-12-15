@@ -7,6 +7,7 @@ import {
 import { IS_PUBLIC_KEY } from '../decorators/public-route.decorator';
 import { ROLES_KEY } from '../decorators/roles.decorator';
 import { Role } from '../enum/role.enum';
+import { AuthenticatedRequest } from '../interfaces/jwt-payload.interface';
 import { Reflector } from '@nestjs/core';
 
 @Injectable()
@@ -26,7 +27,7 @@ export class RolesGuard implements CanActivate {
     ]);
     if (!requiredRoles || requiredRoles.length === 0) return true;
 
-    const user = context.switchToHttp().getRequest()['user'];
+    const { user } = context.switchToHttp().getRequest<AuthenticatedRequest>();
     if (!user?.role || !requiredRoles.includes(user.role)) {
       throw new ForbiddenException('Acesso negado para este papel.');
     }
