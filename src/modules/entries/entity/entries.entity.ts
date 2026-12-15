@@ -1,4 +1,3 @@
-
 import { IEntries, IFeeling } from './IEntries';
 import {
   IsInt,
@@ -7,8 +6,7 @@ import {
   Length,
   Min,
   Max,
-  IsDate
-  
+  IsDate,
 } from 'class-validator';
 
 export class EntriesEntity implements IEntries {
@@ -46,7 +44,7 @@ export class EntriesEntity implements IEntries {
   @Min(1, { message: 'O nível de emoção mínimo é 1.' })
   @Max(5, { message: 'O nível de emoção máximo é 5.' })
   emotionLevel!: number;
-  
+
   feelings!: IFeeling;
   tags!: string[];
   wordCount!: number;
