@@ -31,7 +31,7 @@ export class SignInUserCase {
     }
 
     const access_token = await this.jwtService.signAsync(
-      { id: user.id, email: user.email },
+      { id: user.id, email: user.email, role: user.role },
       {
         secret: jwtConstants.secret,
         expiresIn: jwtConstants.expiresIn as JwtSignOptions['expiresIn'],
@@ -44,6 +44,7 @@ export class SignInUserCase {
         id: user.id,
         name: user.name,
         email: user.email,
+        role: user.role,
       },
     };
   }
