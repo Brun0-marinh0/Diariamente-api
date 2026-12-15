@@ -19,7 +19,9 @@ import { UpdateEntryDto } from './dto/update-entry.dto';
 import { DeleteEntryUseCase } from './use-cases/delete-entry/delete-entry.use-case';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { Role } from '../auth/enum/role.enum';
+import { ApiTags } from '@nestjs/swagger';
 
+@ApiTags('Registros')
 @Roles(Role.Patient)
 @Controller('entries')
 export class EntriesController {
