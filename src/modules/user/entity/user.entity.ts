@@ -1,3 +1,4 @@
+import { Role } from 'src/modules/auth/enum/role.enum';
 import { IUserEntity } from './IUserEntity';
 import {
   IsEmail,
@@ -99,4 +100,6 @@ export class userEntity implements IUserEntity {
     },
   )
   password!: string;
+  role!: Role;
+  psychologistId?: number | null;
 }

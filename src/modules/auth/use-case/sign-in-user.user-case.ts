@@ -2,7 +2,7 @@ import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService, type JwtSignOptions } from '@nestjs/jwt';
 import type { IUsersRepository } from 'src/modules/user/repository/IUsers.repository';
 import { SignInDto } from '../dto/sign-in.dto';
-import { JWTTokenUserData } from '../dto/jwt-token-user-data.tdo';
+import { JWTTokenUserData } from '../dto/jwt-token-user-data.dto';
 import { jwtConstants } from '../config/constants';
 import * as bcrypt from 'bcrypt';
 
@@ -31,7 +31,7 @@ export class SignInUserCase {
     }
 
     const access_token = await this.jwtService.signAsync(
-      { id: user.id, email: user.email },
+      { id: user.id, email: user.email, role: user.role },
       {
         secret: jwtConstants.secret,
         expiresIn: jwtConstants.expiresIn as JwtSignOptions['expiresIn'],
@@ -44,6 +44,7 @@ export class SignInUserCase {
         id: user.id,
         name: user.name,
         email: user.email,
+        role: user.role,
       },
     };
   }

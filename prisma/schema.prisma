@@ -13,6 +13,12 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Role{
+  admin
+  psychologist
+  patient
+}
+
 model User {
   id Int @id @default(autoincrement())
   name String
@@ -21,4 +27,40 @@ model User {
   sex String
   email String @unique
   password String
+  role Role @default(patient)
+  psychologistId Int?
+  psychologist User? @relation("PsychologistPatients", fields: [psychologistId], references: [id])
+  patients User[] @relation("PsychologistPatients")
+  entries Entry[]
+  invitesCreated Invite[] @relation("psychologistInvites")
+  invitedAs Invite? @relation("inviteUsedBy")
+
+  @@index([psychologistId])
+}
+
+model Invite{
+  id Int @id @default(autoincrement())
+  token String @unique
+  psychologistId Int
+  psychologist User @relation("psychologistInvites", fields: [psychologistId], references: [id])
+  expiresAt DateTime
+  usedAt DateTime?
+  usedByUserId Int? @unique
+  usedByUser User? @relation("inviteUsedBy", fields: [usedByUserId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Entry {
+  id Int @id @default(autoincrement())
+  userId Int
+  user User @relation(fields: [userId], references: [id])
+  title String
+  content String
+  entryDate DateTime
+  emotionLevel Int
+  feelings Json
+  tags String[]
+  wordCount Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
