@@ -9,6 +9,10 @@ import { Reflector } from '@nestjs/core';
 import { Request } from 'express';
 import { jwtConstants } from '../config/constants';
 import { IS_PUBLIC_KEY } from '../decorators/public-route.decorator';
+import {
+  AuthenticatedRequest,
+  JwtPayload,
+} from '../interfaces/jwt-payload.interface';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -27,8 +31,9 @@ export class AuthGuard implements CanActivate {
       return true;
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    const request = context.switchToHttp().getRequest();
+    const request = context
+      .switchToHttp()
+      .getRequest<Request & AuthenticatedRequest>();
     const token = this.extractTokenFromHeader(request);
 
     if (!token) {
@@ -36,12 +41,9 @@ export class AuthGuard implements CanActivate {
     }
 
     try {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-      const payload = await this.jwtService.verifyAsync(token, {
+      request.user = await this.jwtService.verifyAsync<JwtPayload>(token, {
         secret: jwtConstants.secret,
       });
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
-      request['user'] = payload;
     } catch {
       throw new UnauthorizedException('Acesso Negado. Token inválido.');
     }
